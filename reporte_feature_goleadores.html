@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Reporte Feature - Tabla de Goleadores por Equipo</title>
+  <style>
+    body {
+      margin: 0;
+      color: #1a2332;
+      background: #f0f4f8;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.45;
+    }
+    .page {
+      width: 920px;
+      margin: 0 auto;
+      padding: 42px;
+      background: #ffffff;
+    }
+    h1 {
+      margin: 0 0 8px;
+      color: #003d7a;
+      font-size: 30px;
+    }
+    h2 {
+      margin: 28px 0 10px;
+      color: #0056a7;
+      font-size: 19px;
+      border-bottom: 2px solid #d0d8e3;
+      padding-bottom: 6px;
+    }
+    p, li {
+      font-size: 13.5px;
+    }
+    .subtitle {
+      color: #5e6f8d;
+      margin-bottom: 22px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 4px;
+      background: #e8f2fb;
+      color: #003d7a;
+      font-weight: 700;
+      font-size: 12px;
+      margin-right: 8px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .card {
+      border: 1px solid #d0d8e3;
+      border-radius: 8px;
+      padding: 14px;
+      background: #ffffff;
+    }
+    code {
+      background: #f0f4f8;
+      padding: 2px 5px;
+      border-radius: 4px;
+      color: #003d7a;
+    }
+    img {
+      width: 100%;
+      border: 1px solid #d0d8e3;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+    .ok {
+      color: #16a34a;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>Feature: Tabla de Goleadores por Equipo</h1>
+    <p class="subtitle">Simulador Mundial 2026 - Parte 2 de la ejercitacion con agentes</p>
+    <p><span class="badge">FastAPI</span><span class="badge">Vanilla JS</span><span class="badge">Dashboard</span><span class="badge">Tests verdes</span></p>
+
+    <h2>Idea y problema que resuelve</h2>
+    <p>
+      La mejora agrega una tabla de goleadores agrupada por equipo dentro del dashboard posterior a la simulacion.
+      Antes, el usuario solo veia metricas globales como campeon, goleador maximo, promedio y total de goles. Faltaba
+      una lectura mas profunda para entender como se distribuyeron los goles dentro de cada seleccion.
+    </p>
+
+    <h2>Valor para el usuario</h2>
+    <div class="grid">
+      <div class="card">
+        <strong>Analisis mas claro</strong>
+        <p>Permite comparar equipos por volumen ofensivo y detectar rapidamente que jugadores concentraron los goles.</p>
+      </div>
+      <div class="card">
+        <strong>Mas engagement</strong>
+        <p>El dashboard deja de ser solo ejecutivo y suma una lectura futbolera natural para revisar despues de cada simulacion.</p>
+      </div>
+    </div>
+
+    <h2>Implementacion y arquitectura</h2>
+    <ul>
+      <li><code>services/simulator_service.py</code>: durante la simulacion, los goles de cada partido se asignan a jugadores reales del equipo y se agrupan por clave equipo-jugador.</li>
+      <li><code>services/simulation_cache.py</code>: se extendio el cache de la ultima simulacion con <code>team_scorers</code>.</li>
+      <li><code>schemas/metrics.py</code>: se agregaron schemas <code>PlayerScorerSchema</code> y <code>TeamScorersSchema</code>.</li>
+      <li><code>services/metrics_service.py</code>: se agrego el metodo <code>get_team_scorers()</code>, con HTTP 404 si no hay simulacion.</li>
+      <li><code>routers/metrics.py</code>: nuevo endpoint <code>GET /metrics/team-scorers</code>.</li>
+      <li><code>static/index.html</code>: el dashboard consume el endpoint y renderiza cards responsive por equipo.</li>
+    </ul>
+
+    <h2>Evidencia de funcionamiento</h2>
+    <p class="ok">Resultado de tests: 72 passed, 1 warning.</p>
+    <p>
+      Se agregaron tests para validar que el endpoint responda 404 sin simulacion, devuelva los 32 equipos luego de simular,
+      ordene equipos y jugadores por goles, y mantenga consistencia con el total de goles del dashboard.
+    </p>
+    <img src="evidencia-feature-goleadores.png" alt="Captura de la tabla de goleadores por equipo">
+
+    <h2>Prompt RTC utilizado</h2>
+    <p>
+      El prompt de desarrollo quedo guardado en <code>PROMPT_RTC_FEATURE_GOLEADORES.md</code>. Describe rol, contexto,
+      tarea backend/frontend, criterios de aceptacion y resultado esperado.
+    </p>
+
+    <h2>Commit sugerido</h2>
+    <p><code>feat: add team scorers dashboard section</code></p>
+  </main>
+</body>
+</html>

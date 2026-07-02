@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Base de datos local
+*.db
+*.sqlite3
+*.bak
+
+# Node / frontend
+node_modules/
+dist/
+.pnpm-store/
+*.log
+
+# Reportes / salidas generadas
+allure-report/
+allure-results/
+playwright-report/
+test-output-*.txt
+
+# Editores / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,623 @@
+:root {
+  --cda-primary: #0056a7;
+  --cda-primary-dark: #003d7a;
+  --cda-secondary: #0096d6;
+  --cda-accent: #00a8e0;
+  --cda-dark: #002b54;
+  --cda-white: #ffffff;
+  --cda-light-bg: #f0f4f8;
+  --cda-card-bg: #ffffff;
+  --cda-text: #1a2332;
+  --cda-text-light: #5e6f8d;
+  --cda-border: #d0d8e3;
+  --cda-border-light: #e8ecf2;
+  --cda-success: #16a34a;
+  --cda-danger: #dc2626;
+  --cda-radius: 8px;
+  --cda-shadow-sm: 0 1px 3px rgba(0, 30, 60, 0.08);
+  --cda-shadow: 0 4px 16px rgba(0, 30, 60, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--cda-text);
+  background: var(--cda-light-bg);
+  font-family: "Inter", "Poppins", system-ui, sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.container {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: 10px 0;
+  background: var(--cda-white);
+  border-bottom: 1px solid var(--cda-border-light);
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar-brand img {
+  height: 36px;
+}
+
+.navbar-brand strong {
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+}
+
+.navbar-brand span:last-child {
+  color: var(--cda-text-light);
+  font-size: 0.85rem;
+}
+
+.brand-divider {
+  width: 1px;
+  height: 28px;
+  background: var(--cda-border);
+}
+
+.hero {
+  padding: 56px 0 48px;
+  text-align: center;
+  color: var(--cda-white);
+  background: linear-gradient(135deg, var(--cda-primary), var(--cda-dark));
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.hero h1 span {
+  color: var(--cda-accent);
+}
+
+.hero p {
+  max-width: 720px;
+  margin: 10px auto 0;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.main-content {
+  padding: 28px 0 56px;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 26px;
+}
+
+.btn-cda {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 28px;
+  color: var(--cda-white);
+  background: var(--cda-primary);
+  border: 0;
+  border-radius: var(--cda-radius);
+  box-shadow: var(--cda-shadow-sm);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-cda:hover {
+  background: var(--cda-primary-dark);
+  box-shadow: var(--cda-shadow);
+  transform: translateY(-1px);
+}
+
+.btn-cda:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  transform: none;
+}
+
+.section-title {
+  margin: 0 0 20px;
+  color: var(--cda-text);
+  font-family: "Poppins", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.section-title::after {
+  display: block;
+  width: 50px;
+  height: 3px;
+  margin: 8px auto 0;
+  background: var(--cda-primary);
+  border-radius: 2px;
+  content: "";
+}
+
+.groups-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.group-card,
+.match-card,
+.kpi-card,
+.team-scorer-card,
+.empty-state {
+  background: var(--cda-card-bg);
+  border: 1px solid var(--cda-border-light);
+  border-radius: var(--cda-radius);
+  box-shadow: var(--cda-shadow-sm);
+}
+
+.group-card {
+  overflow: hidden;
+}
+
+.group-card header {
+  padding: 10px 14px;
+  color: var(--cda-white);
+  background: var(--cda-primary);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.group-card table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.group-card th {
+  padding: 8px 10px;
+  color: var(--cda-text-light);
+  background: var(--cda-light-bg);
+  border-bottom: 1px solid var(--cda-border-light);
+  font-size: 0.68rem;
+  letter-spacing: 0.9px;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.group-card td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--cda-border-light);
+  font-size: 0.82rem;
+}
+
+.group-card tr:last-child td {
+  border-bottom: 0;
+}
+
+.team-name {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.eliminated {
+  opacity: 0.55;
+}
+
+.position-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.pos-1 {
+  color: var(--cda-white);
+  background: var(--cda-primary);
+}
+
+.pos-2 {
+  color: var(--cda-white);
+  background: var(--cda-secondary);
+}
+
+.pos-3,
+.pos-4 {
+  color: var(--cda-text-light);
+  background: var(--cda-border-light);
+}
+
+.divider {
+  height: 1px;
+  margin: 34px 0;
+  background: var(--cda-border-light);
+  border: 0;
+}
+
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.stats-bar div {
+  padding: 16px;
+  text-align: center;
+  background: var(--cda-white);
+  border: 1px solid var(--cda-border-light);
+  border-radius: var(--cda-radius);
+}
+
+.stats-bar strong {
+  display: block;
+  color: var(--cda-primary);
+  font-family: "Poppins", sans-serif;
+  font-size: 1.35rem;
+}
+
+.stats-bar span {
+  color: var(--cda-text-light);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.knockout-stack {
+  display: grid;
+  gap: 22px;
+}
+
+.round-section h3 {
+  margin: 0 0 12px;
+  padding: 12px 16px;
+  color: var(--cda-white);
+  border-radius: var(--cda-radius);
+  box-shadow: var(--cda-shadow-sm);
+  font-size: 0.95rem;
+  letter-spacing: 1.6px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.round-section h3 span {
+  opacity: 0.82;
+  font-size: 0.78rem;
+}
+
+.round-32 h3 {
+  background: #00427f;
+}
+
+.round-16 h3 {
+  background: var(--cda-primary);
+}
+
+.quarterfinals h3 {
+  background: var(--cda-secondary);
+}
+
+.semifinals h3 {
+  background: #1a7a4a;
+}
+
+.third-place h3 {
+  background: var(--cda-text-light);
+}
+
+.final-round h3 {
+  background: var(--cda-dark);
+}
+
+.matches-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.matches-grid.single {
+  grid-template-columns: minmax(260px, 420px);
+  justify-content: center;
+}
+
+.match-card {
+  padding: 12px;
+}
+
+.match-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34px;
+  gap: 10px;
+  align-items: center;
+  padding: 7px 0;
+}
+
+.match-line:first-child {
+  border-bottom: 1px solid var(--cda-border-light);
+}
+
+.match-line span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.match-line strong {
+  text-align: center;
+  color: var(--cda-text);
+  background: var(--cda-light-bg);
+  border-radius: 4px;
+}
+
+.match-line.winner {
+  color: var(--cda-primary);
+  font-weight: 800;
+}
+
+.match-line.winner strong {
+  color: var(--cda-primary);
+  background: rgba(0, 86, 167, 0.1);
+}
+
+.champion-banner {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  margin: 34px 0;
+  padding: 32px 18px;
+  text-align: center;
+  color: var(--cda-white);
+  background: linear-gradient(135deg, var(--cda-primary), var(--cda-dark));
+  border-radius: var(--cda-radius);
+}
+
+.champion-banner strong {
+  font-family: "Poppins", sans-serif;
+  font-size: 2rem;
+}
+
+.champion-banner span {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.dashboard-section {
+  display: grid;
+  gap: 22px;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.kpi-card {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  min-height: 148px;
+  padding: 18px 14px;
+  text-align: center;
+}
+
+.kpi-card strong {
+  color: var(--cda-primary);
+  font-family: "Poppins", sans-serif;
+  font-size: 1.16rem;
+}
+
+.kpi-card span {
+  color: var(--cda-text-light);
+  font-size: 0.78rem;
+}
+
+.accent-gold {
+  border-top: 3px solid #d4a017;
+}
+
+.accent-blue {
+  border-top: 3px solid var(--cda-primary);
+}
+
+.accent-green {
+  border-top: 3px solid var(--cda-success);
+}
+
+.accent-secondary {
+  border-top: 3px solid var(--cda-secondary);
+}
+
+.scorers-panel {
+  padding: 18px;
+  background: var(--cda-white);
+  border: 1px solid var(--cda-border-light);
+  border-radius: var(--cda-radius);
+  box-shadow: var(--cda-shadow-sm);
+}
+
+.scorers-panel h3 {
+  margin: 0 0 16px;
+  color: var(--cda-primary-dark);
+  font-family: "Poppins", sans-serif;
+  text-align: center;
+}
+
+.team-scorers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.team-scorer-card {
+  overflow: hidden;
+}
+
+.team-scorer-card header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  color: var(--cda-white);
+  background: var(--cda-primary);
+}
+
+.team-scorer-card header strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.team-scorer-card header span {
+  flex: 0 0 auto;
+  padding: 3px 8px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.team-scorer-card ol {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.team-scorer-card li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36px;
+  gap: 10px;
+  padding: 9px 14px;
+  border-top: 1px solid var(--cda-border-light);
+  font-size: 0.82rem;
+}
+
+.team-scorer-card li span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.team-scorer-card li strong {
+  color: var(--cda-primary);
+  text-align: right;
+}
+
+.empty-state {
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  padding: 42px 18px;
+  color: var(--cda-text-light);
+  text-align: center;
+}
+
+.alert-error {
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  color: #8f1d1d;
+  background: #fff1f1;
+  border: 1px solid #ffd2d2;
+  border-radius: var(--cda-radius);
+}
+
+.spinner-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 16px;
+  color: var(--cda-white);
+  background: rgba(0, 43, 84, 0.88);
+}
+
+.spinner {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.footer-cda {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  padding: 24px 0;
+  color: rgba(255, 255, 255, 0.62);
+  background: var(--cda-dark);
+  font-size: 0.78rem;
+}
+
+.footer-cda img {
+  height: 28px;
+}
+
+@media (max-width: 1100px) {
+  .groups-grid,
+  .matches-grid,
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .team-scorers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .navbar-brand span:last-child,
+  .brand-divider {
+    display: none;
+  }
+
+  .groups-grid,
+  .matches-grid,
+  .matches-grid.single,
+  .stats-bar,
+  .kpi-grid,
+  .team-scorers-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-cda {
+    width: 100%;
+  }
+
+  .champion-banner strong {
+    font-size: 1.5rem;
+  }
+}

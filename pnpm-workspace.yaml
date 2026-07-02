@@ -1,0 +1,10 @@
+minimumReleaseAge: 10080
+minimumReleaseAgeStrict: true
+minimumReleaseAgeIgnoreMissingTime: false
+trustPolicy: no-downgrade
+blockExoticSubdeps: true
+dangerouslyAllowAllBuilds: false
+allowBuilds: { esbuild: true }
+
+packages:
+  - frontend
