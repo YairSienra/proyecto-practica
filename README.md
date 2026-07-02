@@ -62,6 +62,22 @@ pytest
 cd frontend_react && npm test
 ```
 
+## Observabilidad
+
+El proyecto incluye un stack de observabilidad completo (**OpenTelemetry → OTel Collector
+→ Prometheus → Grafana**) que se levanta con Docker:
+
+```bash
+docker compose up --build
+```
+
+- Grafana: http://localhost:3000 (`admin`/`admin`) — dashboard *"Mundial 2026 - Observabilidad"*
+- Prometheus: http://localhost:9090
+- App: http://localhost:8000
+
+Incluye un **incidente plantado** (`INCIDENT_MODE=on`) para practicar detección y
+diagnóstico. Ver [`OBSERVABILITY.md`](OBSERVABILITY.md) y [`PROMPT_RTC_OBS.md`](PROMPT_RTC_OBS.md).
+
 ## Endpoints principales
 
 | Método | Path                | Descripción                       |

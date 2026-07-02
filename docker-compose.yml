@@ -1,0 +1,67 @@
+services:
+  app:
+    build: .
+    container_name: mundial-app
+    ports:
+      - "8000:8000"
+    environment:
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4317
+      - OTEL_SERVICE_NAME=mundial-2026-api
+      - INCIDENT_MODE=${INCIDENT_MODE:-off}
+    depends_on:
+      - otel-collector
+
+  otel-collector:
+    build:
+      context: .
+      dockerfile: observability/collector.Dockerfile
+    container_name: otel-collector
+    command: ["--config=/etc/otel-collector-config.yaml"]
+    volumes:
+      - ./observability/otel-collector-config.yaml:/etc/otel-collector-config.yaml
+    ports:
+      - "4317:4317"   # OTLP gRPC
+      - "8889:8889"   # metricas expuestas a Prometheus
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    container_name: prometheus
+    volumes:
+      - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "9090:9090"
+    depends_on:
+      - otel-collector
+
+  grafana:
+    image: grafana/grafana:11.4.0
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_AUTH_ANONYMOUS_ENABLED=true
+      - GF_AUTH_ANONYMOUS_ORG_ROLE=Admin
+    volumes:
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning
+      - ./observability/grafana/dashboards:/var/lib/grafana/dashboards
+    depends_on:
+      - prometheus
+
+  # Generador de trafico para que el dashboard tenga datos continuos
+  loadgen:
+    image: curlimages/curl:8.11.1
+    container_name: loadgen
+    depends_on:
+      - app
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        sleep 10
+        while true; do
+          curl -s -o /dev/null -X POST http://app:8000/simulator/run
+          curl -s -o /dev/null http://app:8000/metrics/dashboard
+          curl -s -o /dev/null http://app:8000/teams/
+          sleep 2
+        done

@@ -1,0 +1,17 @@
+.venv/
+node_modules/
+frontend_react/node_modules/
+frontend_react/dist/
+__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+.git/
+*.db
+*.bak
+*.log
+observability/
+*.md
+*.pdf
+*.png
+*.html
